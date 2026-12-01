@@ -1,5 +1,5 @@
 {
-  "genereLe": "2026-11-30T00:00:18.910Z",
+  "genereLe": "2026-12-01T00:00:31.545Z",
   "nombreRencontres": 359,
   "rencontres": [
     {
@@ -3199,7 +3199,7 @@
       "joue": false,
       "clubDomicile": false,
       "poule": "R1 A",
-      "salle": "SALLE BERGASSE",
+      "salle": "GYMNASE FREDERIC MISTRAL",
       "ville": "MARSEILLE"
     },
     {
@@ -3313,6 +3313,22 @@
       "poule": "Poule A",
       "salle": "SALLE SAINTE HELENE",
       "ville": "NICE"
+    },
+    {
+      "id": "200000014939006",
+      "categorie": "Pré régionale masculine U18 phase 2 ",
+      "date": "2026-12-12T11:30:00",
+      "journee": "5",
+      "numero": "9039",
+      "domicile": "AC GOLFE JUAN VALLAURIS - 1",
+      "exterieur": "UNION SPORTIVE SOPHIA BASKET",
+      "scoreDomicile": null,
+      "scoreExterieur": null,
+      "joue": false,
+      "clubDomicile": true,
+      "poule": "Poule B",
+      "salle": "GYMNASE JACQUES ALLINEI",
+      "ville": "VALLAURIS/GOLFE JUAN"
     },
     {
       "id": "200000014899255",
@@ -3473,22 +3489,6 @@
       "poule": "Poule L",
       "salle": "PARC IMPERIAL",
       "ville": "NICE"
-    },
-    {
-      "id": "200000014939006",
-      "categorie": "Pré régionale masculine U18 phase 2 ",
-      "date": "2026-12-13T09:00:00",
-      "journee": "5",
-      "numero": "9039",
-      "domicile": "AC GOLFE JUAN VALLAURIS - 1",
-      "exterieur": "UNION SPORTIVE SOPHIA BASKET",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
-      "clubDomicile": true,
-      "poule": "Poule B",
-      "salle": "GYMNASE JACQUES ALLINEI",
-      "ville": "VALLAURIS/GOLFE JUAN"
     },
     {
       "id": "200000014900412",
