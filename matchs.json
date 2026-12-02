@@ -1,5 +1,5 @@
 {
-  "genereLe": "2026-12-01T00:00:31.545Z",
+  "genereLe": "2026-12-02T00:00:32.521Z",
   "nombreRencontres": 359,
   "rencontres": [
     {
@@ -3199,7 +3199,7 @@
       "joue": false,
       "clubDomicile": false,
       "poule": "R1 A",
-      "salle": "GYMNASE FREDERIC MISTRAL",
+      "salle": "SALLE BERGASSE",
       "ville": "MARSEILLE"
     },
     {
@@ -4835,22 +4835,6 @@
       "ville": "ANTIBES"
     },
     {
-      "id": "200000014601505",
-      "categorie": "NATIONALE FEMININE 2",
-      "date": "2027-03-13T17:30:00",
-      "journee": "19",
-      "numero": "435",
-      "domicile": "BASKET CLUB DE CHENOVE",
-      "exterieur": "IE - OL. ANTIBES BASKET AMA - 1",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
-      "clubDomicile": false,
-      "poule": "Poule A",
-      "salle": "GYMNASE DU MAIL",
-      "ville": "CHENOVE"
-    },
-    {
       "id": "200000014915925",
       "categorie": "Régionale féminine U18",
       "date": "2027-03-13T18:00:00",
@@ -4897,6 +4881,22 @@
       "poule": "Poule A",
       "salle": "GYMNASE JACQUES ALLINEI",
       "ville": "VALLAURIS/GOLFE JUAN"
+    },
+    {
+      "id": "200000014601505",
+      "categorie": "NATIONALE FEMININE 2",
+      "date": "2027-03-13T20:00:00",
+      "journee": "19",
+      "numero": "435",
+      "domicile": "BASKET CLUB DE CHENOVE",
+      "exterieur": "IE - OL. ANTIBES BASKET AMA - 1",
+      "scoreDomicile": null,
+      "scoreExterieur": null,
+      "joue": false,
+      "clubDomicile": false,
+      "poule": "Poule A",
+      "salle": "GYMNASE DU MAIL",
+      "ville": "CHENOVE"
     },
     {
       "id": "200000014939054",
