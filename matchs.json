@@ -1,5 +1,5 @@
 {
-  "genereLe": "2026-12-02T00:00:32.521Z",
+  "genereLe": "2026-12-03T00:00:31.913Z",
   "nombreRencontres": 359,
   "rencontres": [
     {
@@ -2938,9 +2938,9 @@
       "numero": "371",
       "domicile": "OLYMPIQUE CARROS BASKET BALL",
       "exterieur": "AC GOLFE JUAN VALLAURIS",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
+      "scoreDomicile": "70",
+      "scoreExterieur": "55",
+      "joue": true,
       "clubDomicile": false,
       "poule": "Poule A",
       "salle": "HALLE DES SPORTS",
@@ -2954,9 +2954,9 @@
       "numero": "64",
       "domicile": "EN - CTC TEAM GOLFE - ANTIBES",
       "exterieur": "UNION SPORTIVE SOPHIA BASKET",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
+      "scoreDomicile": "78",
+      "scoreExterieur": "32",
+      "joue": true,
       "clubDomicile": true,
       "poule": "Poule A",
       "salle": "SALLE SALUSSE SANTONI",
