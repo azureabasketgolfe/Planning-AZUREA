@@ -1,5 +1,5 @@
 {
-  "genereLe": "2026-12-03T00:00:31.913Z",
+  "genereLe": "2026-12-04T00:00:31.120Z",
   "nombreRencontres": 359,
   "rencontres": [
     {
@@ -2970,9 +2970,9 @@
       "numero": "1058",
       "domicile": "STADE LAURENTIN BASKET",
       "exterieur": "AC GOLFE JUAN VALLAURIS - 2",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
+      "scoreDomicile": "111",
+      "scoreExterieur": "78",
+      "joue": true,
       "clubDomicile": false,
       "poule": "Poule A",
       "salle": "GYMNASE ANDRE CARTON",
