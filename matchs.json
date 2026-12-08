@@ -1,5 +1,5 @@
 {
-  "genereLe": "2026-12-07T00:00:31.402Z",
+  "genereLe": "2026-12-08T00:00:16.276Z",
   "nombreRencontres": 359,
   "rencontres": [
     {
@@ -3242,9 +3242,9 @@
       "numero": "383",
       "domicile": "BASKET CLUB DES BAOUS",
       "exterieur": "AC GOLFE JUAN VALLAURIS",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
+      "scoreDomicile": "64",
+      "scoreExterieur": "67",
+      "joue": true,
       "clubDomicile": false,
       "poule": "Poule A",
       "salle": "GYMN. COLLEGE DES BAOUS",
@@ -4863,7 +4863,7 @@
       "joue": false,
       "clubDomicile": false,
       "poule": "Poule A",
-      "salle": "GYMNASE JACQUES TROIN",
+      "salle": "GYMNASE Jacques TROIN",
       "ville": "GARDE (la)"
     },
     {
