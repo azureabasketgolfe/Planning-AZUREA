@@ -1,9 +1,13 @@
 {
-  "genereLe": "2026-11-01T19:03:31.069Z",
+  "genereLe": "2026-12-11T00:00:31.667Z",
   "competitions": [
     {
-      "club": "AC GOLFE JUAN VALLAURIS",
-      "nom": "Pré nationale masculine"
+      "club": "OL. ANTIBES BASKET AMA",
+      "nom": "1/2 COUPE Sud U18F "
+    },
+    {
+      "club": "OL. ANTIBES BASKET AMA",
+      "nom": "1/2 COUPE Sud Senior Féminine "
     }
   ]
 }
