@@ -37,6 +37,8 @@ const engagements_golfe = [
 ];
 
 const engagements_ctc = [
+  "1/2 COUPE Sud U18F ",
+  "1/2 COUPE Sud Senior Féminine ",
   "1/4 COUPE Sud Senior Féminine ",
   "1/4 COUPE Sud U18F ",
   "1/8 COUPE Sud Senior Féminine ",
