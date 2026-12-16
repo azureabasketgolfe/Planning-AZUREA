@@ -1,13 +1,21 @@
 {
-  "genereLe": "2026-12-12T00:00:33.728Z",
+  "genereLe": "2026-12-16T00:00:33.892Z",
   "competitions": [
     {
       "club": "OL. ANTIBES BASKET AMA",
-      "nom": "1/2 COUPE Sud U18F "
+      "nom": "Départementale féminine U11 - Division 2 - Phase 2"
     },
     {
       "club": "OL. ANTIBES BASKET AMA",
-      "nom": "1/2 COUPE Sud Senior Féminine "
+      "nom": "Départementale féminine U13 - Division 3"
+    },
+    {
+      "club": "OL. ANTIBES BASKET AMA",
+      "nom": "Départementale féminine U15 - Division 2"
+    },
+    {
+      "club": "OL. ANTIBES BASKET AMA",
+      "nom": "Départementale féminine U18 - Phase 2"
     }
   ]
 }
