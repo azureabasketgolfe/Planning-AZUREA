@@ -1,0 +1,24 @@
+name: Génération du calendrier FFBB
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupération du dépôt
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Installation de Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Génération et publication du calendrier
+        run: sh ./publication-automatique.sh

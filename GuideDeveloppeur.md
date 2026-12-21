@@ -591,11 +591,16 @@ La fréquence doit être adaptée à la disponibilité des données et aux besoi
 
 ## 8.1. Consulter le journal
 
-Le journal est conservé dans le répertoire supérieur du projet :
+Sur le NAS, le journal est conservé dans le répertoire supérieur du projet :
 
 ```text
 /volume1/AzureaBasket/publication-automatique.log
 ```
+
+Dans GitHub Actions, le script n'écrit pas ce fichier : sa sortie est affichée
+dans les journaux de l'étape **Génération et publication du calendrier**.
+Ces journaux se consultent dans **Actions → exécution du workflow → job → étape** ;
+ils ne sont ni commités ni conservés dans le dépôt.
 
 Il permet de connaître :
 
