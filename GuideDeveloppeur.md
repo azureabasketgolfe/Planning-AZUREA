@@ -356,32 +356,27 @@ Le générateur doit écrire directement dans le dépôt Git. Aucune copie inter
 
 Il faut également vérifier que le générateur retourne un code d'erreur en cas d'échec de récupération ou de traitement des données. Un simple fichier existant ne garantit pas que son contenu est à jour.
 
-## 4.2. Configurer le jeton FFBB
+## 4.2. API FFBB
 
-Le générateur utilise la variable d'environnement :
+Le générateur utilise l'API REST publique `https://ffbb-api.desimone.fr/api/v1`.
+Cette API ne nécessite pas de jeton. Le script demande explicitement les dates
+de début et de fin de saison pour récupérer également les rencontres antérieures
+à la fenêtre historique par défaut de l'API.
 
-```text
-FFBB_TOKEN
-```
+Les organismes utilisés sont :
 
-Dans la configuration retenue, le jeton est défini directement dans le script de publication, puis exporté afin que Node.js puisse le lire.
+| Organisme | ID FFBB | Usage |
+| --- | ---: | --- |
+| AC GOLFE JUAN VALLAURIS | `10141` | Rencontres Azurea |
+| OL. ANTIBES BASKET AMA | `10145` | Rencontres féminines / CTC |
 
-Exemple de principe :
+Le code `SUD0006012` correspond à l'organisme `10145` dans cette API. Le script
+consulte aussi les équipes de cet organisme pour ne conserver que ses
+compétitions féminines, comme le faisait auparavant le filtre de l'ancienne API.
 
-```sh
-FFBB_TOKEN="REMPLACER_PAR_LE_JETON"
-export FFBB_TOKEN
-```
-
-Cette valeur doit être remplacée par le jeton réel.
-
-### Précaution de sécurité
-
-Le jeton ne doit pas être enregistré dans le dépôt Git. Si le dépôt est public, un jeton ajouté en clair au script peut être lu par n'importe qui. Même dans un dépôt privé, tous les utilisateurs ayant accès au code peuvent potentiellement le récupérer.
-
-La solution recommandée reste de conserver le jeton dans une configuration externe au dépôt, protégée par les permissions du compte technique.
-
-Si un véritable jeton a déjà été publié dans un dépôt accessible à des tiers, il faut le révoquer ou le renouveler auprès du fournisseur concerné.
+L'ancienne variable `FFBB_TOKEN` n'est plus utilisée et ne doit pas être
+configurée dans le script de publication. Si un ancien jeton a déjà été ajouté
+au dépôt, le révoquer ou le renouveler auprès de son fournisseur.
 
 # 5. Script de publication automatique
 
@@ -623,7 +618,7 @@ Il est conseillé de vérifier régulièrement sa taille et de mettre en place u
 À vérifier :
 
 - le jeton est présent et valide ;
-- la variable `FFBB_TOKEN` est bien exportée ;
+- l'API publique `ffbb-api.desimone.fr` est accessible depuis le NAS ;
 - le script de génération utilise bien cette variable ;
 - les droits et conditions d'accès à l'API n'ont pas changé.
 

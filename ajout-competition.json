@@ -1,21 +1,25 @@
 {
-  "genereLe": "2026-12-16T00:00:33.892Z",
+  "genereLe": "2026-12-21T09:38:22.060Z",
   "competitions": [
     {
-      "club": "OL. ANTIBES BASKET AMA",
-      "nom": "Départementale féminine U11 - Division 2 - Phase 2"
+      "club": "AC GOLFE JUAN VALLAURIS",
+      "nom": "Pré régionale masculine U11 bra"
     },
     {
-      "club": "OL. ANTIBES BASKET AMA",
-      "nom": "Départementale féminine U13 - Division 3"
+      "club": "AC GOLFE JUAN VALLAURIS",
+      "nom": "Départementale masculine U15 - 1"
     },
     {
-      "club": "OL. ANTIBES BASKET AMA",
-      "nom": "Départementale féminine U15 - Division 2"
+      "club": "AC GOLFE JUAN VALLAURIS",
+      "nom": "Départementale masculine U11 - Division 4"
     },
     {
-      "club": "OL. ANTIBES BASKET AMA",
-      "nom": "Départementale féminine U18 - Phase 2"
+      "club": "AC GOLFE JUAN VALLAURIS",
+      "nom": "Pré Régionale masculine U13"
+    },
+    {
+      "club": "AC GOLFE JUAN VALLAURIS",
+      "nom": "Départementale masculine U13 - 1"
     }
   ]
 }

@@ -3,10 +3,6 @@
 # 1. Configuration
 # ==================================================
 
-# Jeton API FFBB
-FFBB_TOKEN="bvBdsqADOnQmvFNzDRQnzYYw2g2J1ad6"
-export FFBB_TOKEN
-
 # ==================================================
 # Déterminer automatiquement la racine du projet Git
 # ==================================================

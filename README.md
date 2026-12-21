@@ -45,6 +45,8 @@ L'objectif de ce projet est de proposer une génération automatique du calendri
 ## generate-matchs.mjs
 - Création du fichier des rencontres dans `matchs.json`
 - Mise à jour du fihcier `ajout-competition.json` si une nouvelle competition est detectée
+- Interroge l'API REST publique `https://ffbb-api.desimone.fr` sans jeton d'API
+- Récupère les organismes FFBB `10141` (Azurea) et `10145` (CTC / Antibes) sur la saison en cours
 - A retenir:
     - les tableaux `engagements_golfe` et `engagements_ctc` correspondent à toutes les competitions référencées dans le tableau CATEGORY_CONSTANT et les matchs de coupe.
     - Le script detecte une nouvelle competition non référencée dans les tableaux et va le renseigner dans une log et dans le fichier `ajout-competition.json`. 
