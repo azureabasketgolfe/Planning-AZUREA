@@ -1,6 +1,6 @@
 {
-  "genereLe": "2026-12-22T00:00:24.834Z",
-  "nombreRencontres": 457,
+  "genereLe": "2026-12-22T09:31:16.063Z",
+  "nombreRencontres": 458,
   "rencontres": [
     {
       "id": "200000014659691",
@@ -3536,6 +3536,22 @@
       "clubDomicile": true,
       "poule": "Poule A",
       "salle": "GYMNASE JACQUES ALLINEI, 176 Avenue des Mimosas, 06220 VALLAURIS/GOLFE JUAN",
+      "ville": null
+    },
+    {
+      "id": "200000014977178",
+      "categorie": "Petite Finale COUPE Sud Senior Féminine",
+      "date": "2026-12-20T13:00",
+      "journee": "898",
+      "numero": null,
+      "domicile": "CARQUEIRANNE VAR BASKET",
+      "exterieur": "SENIOR F1",
+      "scoreDomicile": "74",
+      "scoreExterieur": "70",
+      "joue": true,
+      "clubDomicile": false,
+      "poule": "Poule A",
+      "salle": "Gymnase Rosa Park, 340 Avenue François Mitterrand, 84300 CAVAILLON",
       "ville": null
     },
     {
