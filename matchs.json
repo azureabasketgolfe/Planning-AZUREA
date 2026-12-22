@@ -1,6 +1,6 @@
 {
-  "genereLe": "2026-12-21T10:25:20.526Z",
-  "nombreRencontres": 459,
+  "genereLe": "2026-12-21T21:50:20.946Z",
+  "nombreRencontres": 457,
   "rencontres": [
     {
       "id": "200000014659691",
@@ -4376,14 +4376,14 @@
       "date": "2027-01-23",
       "journee": "3",
       "numero": null,
-      "domicile": "OLYMPIQUE CARROS BASKET BALL",
+      "domicile": "STADE LAURENTIN BASKET - 1",
       "exterieur": "U13 M1",
       "scoreDomicile": null,
       "scoreExterieur": null,
       "joue": false,
       "clubDomicile": false,
       "poule": "Poule A",
-      "salle": "HALLE DES SPORTS, Route de la Zone Artisanale, 06510 CARROS",
+      "salle": "GYMNASE ANDRE CARTON, 212 AVENUE DU 11 NOVEMBRE, 06700 SAINT-LAURENT-DU-VAR",
       "ville": null
     },
     {
@@ -5203,29 +5203,13 @@
       "ville": null
     },
     {
-      "id": "200000015076386",
-      "categorie": "Départementale masculine U13 - 1",
-      "date": "2027-02-13",
-      "journee": "5",
-      "numero": null,
-      "domicile": "U13 M2",
-      "exterieur": "BASKET CLUB DES BAOUS - 1",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
-      "clubDomicile": true,
-      "poule": "Poule B",
-      "salle": "GYMNASE JACQUES ALLINEI, 176 Avenue des Mimosas, 06220 VALLAURIS/GOLFE JUAN",
-      "ville": null
-    },
-    {
       "id": "200000015115461",
       "categorie": "Départementale masculine U13 - 1",
       "date": "2027-02-13",
       "journee": "5",
       "numero": null,
       "domicile": "U13 M2",
-      "exterieur": "STADE LAURENTIN BASKET",
+      "exterieur": "OLYMPIQUE CARROS BASKET BALL",
       "scoreDomicile": null,
       "scoreExterieur": null,
       "joue": false,
@@ -6313,7 +6297,7 @@
       "journee": "8",
       "numero": null,
       "domicile": "U13 M1",
-      "exterieur": "OLYMPIQUE CARROS BASKET BALL",
+      "exterieur": "STADE LAURENTIN BASKET - 1",
       "scoreDomicile": null,
       "scoreExterieur": null,
       "joue": false,
@@ -6899,35 +6883,19 @@
       "ville": null
     },
     {
-      "id": "200000015076416",
-      "categorie": "Départementale masculine U13 - 1",
-      "date": "2027-04-10",
-      "journee": "10",
-      "numero": null,
-      "domicile": "BASKET CLUB DES BAOUS - 1",
-      "exterieur": "U13 M2",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
-      "clubDomicile": false,
-      "poule": "Poule B",
-      "salle": "GYMN. COLLEGE DES BAOUS, 1835 ROUTE DE GATTIERES, 06640 SAINT-JEANNET",
-      "ville": null
-    },
-    {
       "id": "200000015115491",
       "categorie": "Départementale masculine U13 - 1",
       "date": "2027-04-10",
       "journee": "10",
       "numero": null,
-      "domicile": "STADE LAURENTIN BASKET",
+      "domicile": "OLYMPIQUE CARROS BASKET BALL",
       "exterieur": "U13 M2",
       "scoreDomicile": null,
       "scoreExterieur": null,
       "joue": false,
       "clubDomicile": false,
       "poule": "Poule B",
-      "salle": "GYMNASE ANDRE CARTON, 212 AVENUE DU 11 NOVEMBRE, 06700 SAINT-LAURENT-DU-VAR",
+      "salle": "HALLE DES SPORTS, Route de la Zone Artisanale, 06510 CARROS",
       "ville": null
     },
     {
