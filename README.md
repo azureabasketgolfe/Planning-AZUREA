@@ -5,9 +5,10 @@
 L'objectif de ce projet est de proposer une génération automatique du calendrier de tous les matchs des équipes de Basket de l'Azurea en se basant sur l'API de la FFBB.
 
 ## 2. Workflow
-- Le NAS exécute tous les jours un script qui interroge l'API FFBB, génère les rencontres (`matchs.json`) et les nouvelles competitions (`ajout-competition.json`), puis publie les modifications sur GitHub. 
+- Le NAS exécute tous les jours un script qui interroge l'API FFBB, génère les rencontres (`matchs.json`), signale les nouvelles competitions (`ajout-competition.json`) et met à jour les onglets futurs du classeur `GRILLES_PAR_JOURNEE_2026-2027.xlsx`, puis publie les modifications sur GitHub.
 
 - Le fichier `index.html` s'appuie sur le fichier `matchs.json` pour mettre à jour le calendrier.
+- Le classeur `.xlsx` est mis à jour à partir de la semaine en cours. Les entraîneurs sont définis dans un tableau de `scripts/update-weekly-grids.mjs`, indexé par le code `CATEG` de l'onglet `EQUIPES` ; la poule n'entre pas dans la correspondance. Le script conserve une ligne vide avant `EXTERIEUR` et applique le format des lignes de rencontre aux lignes ajoutées ou non formatées.
 
 - Le dépôt Git local du NAS est le répertoire de travail unique. Le fichier `matchs.json` est généré directement à la racine du projet.
 
@@ -35,21 +36,22 @@ L'objectif de ce projet est de proposer une génération automatique du calendri
 - A retenir:
     - Création de plusieurs tableau correspondant:
         - Aux rencontres des équipes engagées (par exemple: const U15_MATCHES = [];). Les tableaux de rencontres sont alimentés automatiquement par `matchs.json`
-            - Lz tableau `DIVERS` permet de récupérer toutes les rencontres non catégorisées dans `CATEGORY_CONSTANTS`. Normalement on ne récupère que les matchs de Coupe
+            - Le tableau `DIVERS` permet de récupérer toutes les rencontres non catégorisées dans `competition-config.json`. Normalement on ne récupère que les matchs de Coupe
         - EVENTS : événements du club. A renseigner à la main
         - HOLIDAYS : jours fériés. A renseigner à la main
         - SCHOOL_HOLIDAYS : vacances scolairesAux evenements du club. A renseigner à la main
-        - CATEGORY_CONSTANTS: Ce tableau est un tableau de correspondance entre les tableaux des rencontres des equipes engagées et les competitions remontées par l'API FFBB. 
-            - A mettre à jour des qu'une nouvelle competition est detectée par le script `generate-matchs.json`.
+        - `competition-config.json` centralise la correspondance entre les libellés FFBB, les tableaux du calendrier, les codes CATEG du classeur Excel et les entraîneurs.
+            - Ajouter une nouvelle compétition dans ce fichier unique dès qu'elle est détectée par `generate-matchs.mjs`.
 
 ## generate-matchs.mjs
 - Création du fichier des rencontres dans `matchs.json`
 - Mise à jour du fihcier `ajout-competition.json` si une nouvelle competition est detectée
 - Interroge l'API REST publique `https://ffbb-api.desimone.fr` sans jeton d'API
+- Recupere le numero officiel via `/api/v1/rencontre/{rencontre_id}` pour remplir la colonne B des grilles
 - Récupère les organismes FFBB `10141` (Azurea) et `10145` (CTC / Antibes) sur la saison en cours
 - A retenir:
-    - les tableaux `engagements_golfe` et `engagements_ctc` correspondent à toutes les competitions référencées dans le tableau CATEGORY_CONSTANT et les matchs de coupe.
-    - Le script detecte une nouvelle competition non référencée dans les tableaux et va le renseigner dans une log et dans le fichier `ajout-competition.json`. 
+    - Toutes les compétitions connues sont référencées dans `competition-config.json`.
+    - Le script détecte une nouvelle compétition absente de cette configuration et l'inscrit dans une log et dans le fichier `ajout-competition.json`.
 
 ## workflow github Action
 - 2 workflow GithubAction pour gérer les anomalies:

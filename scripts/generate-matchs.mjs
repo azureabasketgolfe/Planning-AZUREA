@@ -1,8 +1,12 @@
 import { promises as fs } from "fs";
-import https from "https";
+import { apiGet } from "./ffbb-api.mjs";
+import { updateWeeklyGrids } from "./update-weekly-grids.mjs";
+import {
+  loadCompetitionConfig,
+  normalizeCompetition as normalize,
+} from "./competition-config.mjs";
 
 // Génère les deux fichiers JSON utilisés par le calendrier du site.
-const API = "https://ffbb-api.desimone.fr/api/v1";
 const PAGE_SIZE = 500;
 const OUTPUT = "matchs.json";
 const OUTPUT_NEW_COMPETITIONS = "ajout-competition.json";
@@ -15,88 +19,8 @@ const organisations = [
   { id: 10145, feminineOnly: true },
 ];
 
-// Ces noms doivent correspondre aux catégories prises en charge dans index.html.
-// Les compétitions des routes /teams et /matches absentes de ces listes sont signalées.
-const engagements_golfe = [
-  "1/16 COUPE Sud U18M",
-  "Coupe Sud U18M 1er Tour",
-  "COUPE Sud Senior Masculin 1er tour",
-  "NATIONALE MASCULINE 3",
-  "Départementale Masculine U15-2 Phase 2",
-  "Départementale masculine U15 - 1",
-  "Départementale masculine U11 bra",
-  "Départementale masculine U11",
-  "Départementale masculine U11 - 3 phase ",
-  "Départementale masculine U11 - Division 3",
-  "Départementale masculine U13 - 2 poule B phase 2",
-  "Départementale masculine U13 - 1",
-  "Départementale masculine U13-2 poule A phase 2 ",
-  "Départementale masculine U11 - Division 3 bra",
-  "Départementale masculine U11 - Division 4",
-  "Départementale masculine U18-2 phase 2 ",
-  "Départementale masculine U18 - 2",
-  "Phase 1 - Départemental Masculine U18 Division - 3",
-  "Phase 1 - Départementale masculine U13 - 3",
-  "Phase 1 - Départementale masculine U15 - 2",
-  "Phase 1 - Pré Région masculine U18",
-  "Phase 1 - Pré région masculine U13 - 1 bra",
-  "Phase 1 - Pré région masculine U13 - 1",
-  "Pré nationale masculine",
-  "Pré régional masculine U13 phase 2 ",
-  "Pré Régionale masculine U13",
-  "Pré régionale masculine",
-  "Pré régionale masculine U11 ",
-  "Pré régionale masculine U11 bra",
-  "Pré régionale masculine U18 phase 2 ",
-  "Régionale masculine U13",
-  "Régionale masculine U13 - Phase 2",
-  "Régionale masculine U15",
-  "Régionale masculine U15 - Phase 2",
-  "Régionale masculine U18 - Division 2",
-  "Régionale masculine U18 - Division 2 - Phase 2",
-  "Régionale masculine U21",
-];
-
-const engagements_ctc = [
-  "1/2 COUPE Sud U18F ",
-  "1/2 COUPE Sud Senior Féminine ",
-  "1/4 COUPE Sud Senior Féminine ",
-  "1/4 COUPE Sud U18F ",
-  "1/8 COUPE Sud Senior Féminine ",
-  "1/8 COUPE Sud U18F ",
-  "AMICAL NF1",
-  "Départementale féminine U11",
-  "Départementale féminine U11 - Division 2 - Phase 2",
-  "Départementale féminine U13 - Division 2",
-  "Départementale féminine U13 - Division 3",
-  "Départementale féminine U15",
-  "Départementale féminine U15 - Division 2",
-  "Départementale féminine U18",
-  "Départementale féminine U18 - Phase 2",
-  "NATIONALE FEMININE 2",
-  "Pré nationale féminine",
-  "Pré régionale féminine",
-  "Régionale féminine U13",
-  "Régionale féminine U13 - Division 2",
-  "Régionale féminine U15",
-  "Régionale féminine U15 - Phase 2",
-  "Régionale féminine U18",
-  "Régionale féminine U18 - Phase 2",
-];
-
-const knownCompetitions = new Set(
-  [...engagements_golfe, ...engagements_ctc].map(normalize)
-);
-
-function normalize(value) {
-  // Ignore les différences de casse, d'accents et d'espaces lors des comparaisons.
-  return String(value || "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .trim()
-    .replace(/\s+/g, " ")
-    .toLowerCase();
-}
+const competitionConfig = await loadCompetitionConfig();
+const knownCompetitions = competitionConfig.knownNames;
 
 function seasonDateRange() {
   const now = new Date();
@@ -110,61 +34,6 @@ function seasonDateRange() {
     date_from: `${seasonStartYear}-08-01`,
     date_to: `${seasonStartYear + 1}-06-30`,
   };
-}
-
-function httpsGet(url) {
-  return new Promise((resolve, reject) => {
-    const request = https.get(
-      url,
-      { headers: { Accept: "application/json" } },
-      (response) => {
-        // Accumule le corps complet avant de le transmettre au parseur JSON.
-        let text = "";
-        response.setEncoding("utf8");
-        response.on("data", (chunk) => {
-          text += chunk;
-        });
-        response.on("end", () => {
-          const status = response.statusCode || 0;
-          resolve({ status, ok: status >= 200 && status < 300, text });
-        });
-      }
-    );
-
-    // Évite qu'une connexion bloquée empêche indéfiniment la génération quotidienne.
-    request.setTimeout(30000, () => {
-      request.destroy(new Error(`Délai dépassé lors de l'appel à ${url}`));
-    });
-    request.on("error", reject);
-  });
-}
-
-async function apiGet(path, query = {}) {
-  // Construit l'URL en encodant les paramètres (dates, pagination, etc.).
-  const params = new URLSearchParams(query);
-  const queryString = params.toString();
-  const url = `${API}${path}${queryString ? `?${queryString}` : ""}`;
-  const response = await httpsGet(url);
-
-  let body;
-  try {
-    body = JSON.parse(response.text);
-  } catch (error) {
-    throw new Error(
-      `Réponse non JSON de l'API FFBB (${response.status}) sur ${path}. ` +
-        `Début de réponse : ${response.text.slice(0, 300)}`
-    );
-  }
-
-  if (!response.ok || body.error || body.errors) {
-    // Les erreurs HTTP et les erreurs applicatives de l'API interrompent la génération.
-    throw new Error(
-      `Erreur API FFBB ${response.status} sur ${path}: ` +
-        JSON.stringify(body.error || body.errors || body)
-    );
-  }
-
-  return body;
 }
 
 async function getAllMatches(organismeId) {
@@ -348,6 +217,7 @@ async function main() {
 
   await fs.writeFile(OUTPUT, JSON.stringify(resultat, null, 2), "utf8");
   console.log(`${rencontres.length} rencontres écrites dans ${OUTPUT}.`);
+  await updateWeeklyGrids(rencontres);
 
   const competitions = [...newCompetitions.values()];
   if (competitions.length > 0) {

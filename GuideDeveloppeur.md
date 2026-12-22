@@ -3,7 +3,7 @@
 **Projet :** Azuréa Basket Golfe-Juan  
 **Dépôt GitHub :** [`azureabasketgolfe/Test`](https://github.com/azureabasketgolfe/Test)  
 **NAS :** Synology DS214play — DSM 6.2  
-**Objectif :** générer automatiquement le calendrier des matchs FFBB et publier le fichier `matchs.json` sur GitHub, sans intervention manuelle.
+**Objectif :** générer automatiquement le calendrier FFBB (`matchs.json`), mettre à jour les onglets à venir du classeur Excel et publier ces fichiers sur GitHub.
 
 ---
 
@@ -37,9 +37,8 @@ API FFBB
 Synology DS214play
    |
    |-- scripts/generate-matchs.mjs
-   |       |
-   |       v
-   |   matchs.json
+   |       |-- matchs.json
+   |       |-- GRILLES_PAR_JOURNEE_2026-2027.xlsx
    |
    |-- scripts/publication-automatique.sh
            |
@@ -59,7 +58,7 @@ Synology DS214play
 ### Principes de fonctionnement
 
 - Le NAS récupère les données auprès de l'API FFBB.
-- Le fichier `matchs.json` est généré directement dans le dépôt Git local.
+- Le fichier `matchs.json` et le classeur Excel sont mis à jour directement dans le dépôt Git local.
 - Si le fichier n'a pas changé, aucun nouveau commit n'est créé.
 - Si le fichier a changé, le NAS crée un commit puis l'envoie sur GitHub.
 - La connexion GitHub utilise une clé SSH dédiée au dépôt.
@@ -81,10 +80,14 @@ Il contient notamment les fichiers suivants :
 ```text
 Test/
 ├── .github/
+├── GRILLES_PAR_JOURNEE_2026-2027.xlsx
 ├── index.html
 ├── matchs.json
+├── package.json
+├── package-lock.json
 └── scripts/
     ├── generate-matchs.mjs
+    ├── update-weekly-grids.mjs
     └── publication-automatique.sh
 ```
 
@@ -93,6 +96,15 @@ Le dossier `.github` contient la configuration GitHub éventuelle, notamment les
 Le fichier `matchs.json` est le fichier de données exploité par le site.
 
 Le script `generate-matchs.mjs` récupère et transforme les données FFBB.
+
+Le classeur `GRILLES_PAR_JOURNEE_2026-2027.xlsx` est la version utilisée par le
+générateur. Le fichier `.xls` historique n'est pas modifié. Les onglets dont la
+semaine est en cours ou à venir sont alimentés depuis `matchs.json`. La colonne
+entraîneur est remplie depuis la propriété `coach` de `competition-config.json`
+`scripts/update-weekly-grids.mjs`. Ses codes sont ceux de la colonne `CATEG` du
+premier onglet (`EQUIPES`); la poule n'entre pas dans la correspondance. Sans
+catégorie référencée, la cellule reste vide et un avertissement est affiché dans
+la console.
 
 ## 2.2. Créer une clé SSH sur le NAS
 
@@ -356,12 +368,42 @@ Le générateur doit écrire directement dans le dépôt Git. Aucune copie inter
 
 Il faut également vérifier que le générateur retourne un code d'erreur en cas d'échec de récupération ou de traitement des données. Un simple fichier existant ne garantit pas que son contenu est à jour.
 
+Le générateur met également à jour `GRILLES_PAR_JOURNEE_2026-2027.xlsx`. Après
+le clonage du dépôt sur le NAS, installer une fois les dépendances Node.js depuis
+la racine du dépôt :
+
+```sh
+npm ci
+```
+
+Répéter cette installation après une modification de `package.json` ou de
+`package-lock.json`. Le workflow GitHub Actions lance `npm ci` automatiquement.
+
+Les onglets dont la semaine est passée ne sont pas modifiés. Dans les onglets
+actifs et futurs, les colonnes B à I sont recalculées et la colonne A reçoit
+l'entraîneur associé au code `CATEG` dans la propriété `coach` de `competition-config.json`
+script. La poule n'est pas utilisée pour cette association. Si le code n'est pas
+référencé, la cellule reste vide et un avertissement est affiché dans la console.
+Le numéro de rencontre de la colonne B est récupéré depuis la fiche
+`/rencontre/{rencontre_id}` de l'API, à partir de l'identifiant FFBB. Si cette
+fiche ne fournit pas `numero`, la cellule reste vide et un avertissement est
+affiché ; l'identifiant technique du match et le numéro de journée ne sont pas
+utilisés en remplacement.
+Si l'API renvoie une erreur serveur pour une fiche, le script signale l'erreur
+et continue les autres rencontres ; les cellules concernées restent vides.
+
+Le script conserve une ligne vide avant le repère `EXTERIEUR`. Lorsqu'il ajoute
+des lignes ou détecte des lignes de rencontre sans format, il leur applique le
+format d'une ligne de rencontre existante.
+
 ## 4.2. API FFBB
 
 Le générateur utilise l'API REST publique `https://ffbb-api.desimone.fr/api/v1`.
 Cette API ne nécessite pas de jeton. Le script demande explicitement les dates
 de début et de fin de saison pour récupérer également les rencontres antérieures
-à la fenêtre historique par défaut de l'API.
+à la fenêtre historique par défaut de l'API. Les fiches de rencontre sont aussi
+consultées via `/rencontre/{rencontre_id}` pour écrire le numéro officiel dans
+la colonne B des grilles actives et futures.
 
 Les organismes utilisés sont :
 
@@ -394,14 +436,13 @@ Il doit réaliser les opérations dans cet ordre :
 
 1. déterminer la racine du dépôt ;
 2. configurer les paramètres nécessaires à SSH ;
-3. définir le jeton FFBB ;
-4. exécuter le générateur ;
-5. vérifier que le fichier généré existe et n'est pas vide ;
-6. ajouter `matchs.json` à l'index Git ;
-7. vérifier si le contenu a changé ;
-8. créer un commit si nécessaire ;
-9. envoyer le commit sur `origin/main` ;
-10. consigner le résultat dans le journal.
+3. exécuter le générateur ;
+4. vérifier que les fichiers générés existent et ne sont pas vides ;
+5. ajouter `matchs.json` et le classeur `.xlsx` à l'index Git ;
+6. vérifier si le contenu a changé ;
+7. créer un commit si nécessaire ;
+8. envoyer le commit sur `origin/main` ;
+9. consigner le résultat dans le journal.
 
 Le script doit s'arrêter dès qu'une opération indispensable échoue.
 
@@ -461,6 +502,11 @@ if [ ! -s "$REPO/matchs.json" ]; then
     echo "ERREUR : matchs.json absent ou vide."
     exit 1
 fi
+
+if [ ! -s "$REPO/GRILLES_PAR_JOURNEE_2026-2027.xlsx" ]; then
+    echo "ERREUR : classeur Excel absent ou vide."
+    exit 1
+fi
 ```
 
 Cette vérification détecte un fichier absent ou vide. Elle ne remplace pas les contrôles de cohérence des données FFBB.
@@ -470,13 +516,13 @@ Cette vérification détecte un fichier absent ou vide. Elle ne remplace pas les
 Une fois la génération réussie, le script doit exécuter :
 
 ```sh
-git add matchs.json
+git add matchs.json GRILLES_PAR_JOURNEE_2026-2027.xlsx
 ```
 
 Puis vérifier si le contenu préparé diffère du dernier commit :
 
 ```sh
-if git diff --cached --quiet -- matchs.json; then
+if git diff --cached --quiet -- matchs.json GRILLES_PAR_JOURNEE_2026-2027.xlsx; then
     echo "Aucune modification : rien à publier."
     exit 0
 fi
@@ -496,7 +542,9 @@ git push origin main
 
 Chaque commande doit être contrôlée : un échec de commit ou de push doit être signalé dans le journal.
 
-Le script ne doit ajouter et publier que `matchs.json`, afin de ne pas envoyer accidentellement d'autres modifications locales du dépôt.
+Le script ne doit ajouter et publier que `matchs.json`, le classeur `.xlsx` et,
+si nécessaire, `ajout-competition.json`, afin de ne pas envoyer d'autres
+modifications locales du dépôt.
 
 **Précaution :** si plusieurs utilisateurs modifient simultanément la branche `main`, le push peut être rejeté. Dans ce cas, il faut récupérer les changements distants et résoudre les éventuels conflits avant de relancer la publication.
 

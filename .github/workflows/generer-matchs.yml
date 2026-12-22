@@ -21,6 +21,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: npm
+
+      - name: Installation des dépendances
+        run: npm ci
+
+      - name: Tests du générateur Excel
+        run: npm test
 
       - name: Génération et publication du calendrier
         run: sh ./publication-automatique.sh

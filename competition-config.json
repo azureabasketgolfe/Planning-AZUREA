@@ -1,0 +1,284 @@
+{
+  "categories": [
+    {
+      "group": "n3",
+      "categoryCode": "NM3",
+      "coach": "AXEL",
+      "club": "golfe",
+      "names": ["NATIONALE MASCULINE 3"]
+    },
+    {
+      "group": "pnm",
+      "categoryCode": "PNM",
+      "coach": "MOUNYR",
+      "club": "golfe",
+      "names": ["Pré nationale masculine"]
+    },
+    {
+      "group": "prm",
+      "categoryCode": "PRM",
+      "coach": "CHRISTOPHE",
+      "club": "golfe",
+      "names": ["Pré régionale masculine", "Pré régionale masculine"]
+    },
+    {
+      "group": "u21",
+      "categoryCode": "RMU21",
+      "coach": "CHRISTOPHE",
+      "club": "golfe",
+      "names": ["Régionale masculine U21"]
+    },
+    {
+      "group": "u18",
+      "categoryCode": "RMU18-2",
+      "coach": "JEROME",
+      "club": "golfe",
+      "names": [
+        "Régionale masculine U18 - Division 2",
+        "Régionale masculine U18 - Division 2 - Phase 2"
+      ]
+    },
+    {
+      "group": "u15",
+      "categoryCode": "RMU15-P2",
+      "coach": "CEDRIC",
+      "club": "golfe",
+      "names": [
+        "Régionale masculine U15",
+        "Régionale masculine U15 - Phase 2"
+      ]
+    },
+    {
+      "group": "u13",
+      "categoryCode": "RMU13-P2",
+      "coach": "BRICE",
+      "club": "golfe",
+      "names": [
+        "Régionale masculine U13",
+        "Régionale masculine U13 - Phase 2"
+      ]
+    },
+    {
+      "group": "u18pr",
+      "categoryCode": "PRMU18-P2",
+      "coach": "CLEMENT",
+      "club": "golfe",
+      "names": [
+        "Phase 1 - Pré Région masculine U18",
+        "Pré régionale masculine U18 phase 2 ",
+        "Pré régionale masculine U18 phase 2"
+      ]
+    },
+    {
+      "group": "u18d3",
+      "categoryCode": "DMU18-3",
+      "coach": "SAHBI",
+      "club": "golfe",
+      "names": [
+        "Phase 1 - Départemental Masculine U18 Division - 3"
+      ]
+    },
+    {
+      "group": "u18d3",
+      "categoryCode": "DMU18-2-P2",
+      "coach": "SAHBI",
+      "club": "golfe",
+      "names": [
+        "Départementale masculine U18-2 phase 2 ",
+        "Départementale masculine U18-2 phase 2",
+        "Départementale masculine U18 - 2"
+      ]
+    },
+    {
+      "group": "u15d2",
+      "categoryCode": "DMU15-2-P2",
+      "coach": "EVA",
+      "club": "golfe",
+      "names": [
+        "Départementale Masculine U15-2 Phase 2",
+        "Départementale masculine U15 - 1",
+        "Phase 1 - Départementale masculine U15 - 2"
+      ]
+    },
+    {
+      "group": "u13pr",
+      "categoryCode": "PRMU13-P2",
+      "coach": "FLORIAN",
+      "club": "golfe",
+      "names": [
+        "Phase 1 - Pré région masculine U13 - 1",
+        "Départementale masculine U13 - 1",
+        "Pré régional masculine U13 phase 2 ",
+        "Pré Régionale masculine U13",
+        "Phase 1 - Pré région masculine U13 - 1 bra"
+      ]
+    },
+    {
+      "group": "u13d3",
+      "categoryCode": "DMU13-2-P2",
+      "coach": "SAHBI",
+      "club": "golfe",
+      "names": [
+        "Départementale masculine U13 - 2 poule B phase 2",
+        "Départementale masculine U13-2 poule A phase 2 "
+      ]
+    },
+    {
+      "group": "u13d3",
+      "categoryCode": "DMU13-3",
+      "coach": "SAHBI",
+      "club": "golfe",
+      "names": ["Phase 1 - Départementale masculine U13 - 3"]
+    },
+    {
+      "group": "u11",
+      "categoryCode": "U11M",
+      "coach": "REMY",
+      "club": "golfe",
+      "names": [
+        "Départementale masculine U11",
+        "Départementale masculine U11 bra"
+      ]
+    },
+    {
+      "group": "u11",
+      "categoryCode": "PRMU11-P2",
+      "coach": "YANN",
+      "club": "golfe",
+      "names": [
+        "Pré régionale masculine U11 ",
+        "Pré régionale masculine U11 bra"
+      ]
+    },
+    {
+      "group": "u11d3",
+      "categoryCode": "DMU11-3-P2",
+      "coach": "REMY",
+      "club": "golfe",
+      "names": [
+        "Départementale masculine U11 - 3 phase ",
+        "Départementale masculine U11 - Division 3",
+        "Départementale masculine U11 - Division 3 bra",
+        "Départementale masculine U11 - Division 4"
+      ]
+    },
+    {
+      "group": "nf2",
+      "categoryCode": "NF2",
+      "coach": "CARLO",
+      "club": "ctc",
+      "names": ["NATIONALE FEMININE 2"]
+    },
+    {
+      "group": "pnf",
+      "categoryCode": "PNF",
+      "coach": "TOM",
+      "club": "ctc",
+      "names": ["Pré nationale féminine"]
+    },
+    {
+      "group": "prf",
+      "categoryCode": "PRF",
+      "coach": "TONY",
+      "club": "ctc",
+      "names": ["Pré régionale féminine"]
+    },
+    {
+      "group": "rfu18",
+      "categoryCode": "RFU18-P2",
+      "coach": "TONY",
+      "club": "ctc",
+      "names": [
+        "Régionale féminine U18",
+        "Régionale féminine U18 - Phase 2"
+      ]
+    },
+    {
+      "group": "rfu15",
+      "categoryCode": "RFU15-P2",
+      "coach": "CHRISTELLE",
+      "club": "ctc",
+      "names": [
+        "Régionale féminine U15",
+        "Régionale féminine U15 - Phase 2"
+      ]
+    },
+    {
+      "group": "rfu13",
+      "categoryCode": "RFU13-R2",
+      "coach": "MOUNYR",
+      "club": "ctc",
+      "names": [
+        "Régionale féminine U13",
+        "Régionale féminine U13 - Division 2"
+      ]
+    },
+    {
+      "group": "dfu18",
+      "categoryCode": "DFU18",
+      "coach": "ADELISA",
+      "club": "ctc",
+      "names": [
+        "Départementale féminine U18",
+        "Départementale féminine U18 - Phase 2"
+      ]
+    },
+    {
+      "group": "dfu15",
+      "categoryCode": "DFU15",
+      "coach": "JULIETTE",
+      "club": "ctc",
+      "names": [
+        "Départementale féminine U15",
+        "Départementale féminine U15 - Division 2"
+      ]
+    },
+    {
+      "group": "dfu13",
+      "categoryCode": "DFU13-2",
+      "coach": "FANNY",
+      "club": "ctc",
+      "names": [
+        "Départementale féminine U13 - Division 2",
+        "Départementale féminine U13 - Division 3"
+      ]
+    },
+    {
+      "group": "dfu11",
+      "categoryCode": "DFU11",
+      "coach": "CARLO",
+      "club": "ctc",
+      "names": [
+        "Départementale féminine U11",
+        "Départementale féminine U11 - Division 2 - Phase 2"
+      ]
+    },
+    {
+      "group": "divers",
+      "categoryCode": null,
+      "coach": null,
+      "club": "golfe",
+      "names": [
+        "1/16 COUPE Sud U18M",
+        "Coupe Sud U18M 1er Tour",
+        "COUPE Sud Senior Masculin 1er tour"
+      ]
+    },
+    {
+      "group": "divers",
+      "categoryCode": null,
+      "coach": null,
+      "club": "ctc",
+      "names": [
+        "1/2 COUPE Sud U18F ",
+        "1/2 COUPE Sud Senior Féminine ",
+        "1/4 COUPE Sud Senior Féminine ",
+        "1/4 COUPE Sud U18F ",
+        "1/8 COUPE Sud Senior Féminine ",
+        "1/8 COUPE Sud U18F ",
+        "AMICAL NF1",
+        "Petite Finale COUPE Sud Senior Féminine"
+      ]
+    }
+  ]
+}

@@ -1176,59 +1176,36 @@ function fmtLong(iso) {
 }
 const CAT_LABEL = {n3:'N3', pnm:'PNM', u15:'RMU15', u18:'RMU18', u13:'RMU13', prm:'PRM', u21:'U21 R', u18d3:'DMU18-3', u11:'DMU11', u11d3:'DMU11-3', u18pr:'PRMU18', u15d2:'DMU15-2', u13pr:'PRMU13', u13d3:'DMU13-3', nf2:'NF2', pnf:'PNF', prf:'PRF', rfu18:'RF U18', rfu15:'RF U15', rfu13:'RF U13', dfu18:'DF U18', dfu15:'DF U15', dfu13:'DF U13', dfu11:'DF U11', divers:'Divers'};
 
-const CATEGORY_CONSTANTS = {
-  "NATIONALE MASCULINE 3": MATCHES,
-  "Pré nationale masculine": PNM_MATCHES,
-  "Pré régionale masculine": PRM_MATCHES,
-  "Régionale masculine U21": U21_MATCHES,
-  "Régionale masculine U18 - Division 2": U18_MATCHES,
-  "Régionale masculine U18 - Division 2 - Phase 2": U18_MATCHES,
-  "Régionale masculine U15": U15_MATCHES,
-  "Régionale masculine U15 - Phase 2": U15_MATCHES,
-  "Régionale masculine U13": U13_MATCHES,
-  "Régionale masculine U13 - Phase 2": U13_MATCHES,
-  "Phase 1 - Pré Région masculine U18": U18PR_MATCHES,
-  "Pré régionale masculine U18 phase 2": U18PR_MATCHES,
-  "Phase 1 - Départemental Masculine U18 Division - 3": U18D3_MATCHES,
-  "Départementale masculine U18-2 phase 2": U18D3_MATCHES,
-  "Départementale masculine U18 - 2": U18D3_MATCHES,
-  "Départementale Masculine U15-2 Phase 2": U15D2_MATCHES,
-  "Départementale masculine U15 - 1": U15D2_MATCHES,
-  "Phase 1 - Départementale masculine U15 - 2": U15D2_MATCHES,
-  "Phase 1 - Pré région masculine U13 - 1": U13PR_MATCHES,
-  "Départementale masculine U13 - 1": U13PR_MATCHES,
-  "Pré régional masculine U13 phase 2": U13PR_MATCHES,
-  "Pré Régionale masculine U13": U13PR_MATCHES,
-  "Phase 1 - Pré région masculine U13 - 1 bra": U13PR_MATCHES,
-  "Phase 1 - Départementale masculine U13 - 3": U13D3_MATCHES,
-  "Départementale masculine U13 - 2 poule B phase 2": U13D3_MATCHES,
-  "Départementale masculine U13-2 poule A phase 2": U13D3_MATCHES,
-  "Départementale masculine U11": U11_MATCHES,
-  "Départementale masculine U11 bra": U11_MATCHES,
-  "Pré régionale masculine U11": U11_MATCHES,
-  "Pré régionale masculine U11 bra": U11_MATCHES,
-  "Départementale masculine U11 - 3 phase": U11D3_MATCHES,
-  "Départementale masculine U11 - Division 3": U11D3_MATCHES,
-  "Départementale masculine U11 - Division 3 bra": U11D3_MATCHES,
-  "Départementale masculine U11 - Division 4": U11D3_MATCHES,
-"Départementale féminine U11":DFU11_MATCHES,
-  "Départementale féminine U11 - Division 2 - Phase 2":DFU11_MATCHES,
-"Départementale féminine U13 - Division 2":DFU13_MATCHES,
-  "Départementale féminine U13 - Division 3":DFU13_MATCHES,
-"Départementale féminine U15":DFU15_MATCHES,
-  "Départementale féminine U15 - Division 2":DFU15_MATCHES,
-"Départementale féminine U18":DFU18_MATCHES,
-  "Départementale féminine U18 - Phase 2":DFU18_MATCHES,
-"NATIONALE FEMININE 2": NF2_MATCHES,
-"Pré nationale féminine":PNF_MATCHES,
-"Pré régionale féminine":PRF_MATCHES,
-"Régionale féminine U13":RFU13_MATCHES,
-"Régionale féminine U13 - Division 2":RFU13_MATCHES,
-"Régionale féminine U15":RFU15_MATCHES,
-"Régionale féminine U15 - Phase 2":RFU15_MATCHES,
-"Régionale féminine U18":RFU18_MATCHES,
-"Régionale féminine U18 - Phase 2":RFU18_MATCHES,
-};
+function normalizeCompetition(value) {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase();
+}
+
+async function chargerConfigurationCompetitions() {
+  const response = await fetch('./competition-config.json', { cache: 'no-store' });
+  if (!response.ok) {
+    throw new Error(`Impossible de charger competition-config.json (HTTP ${response.status}).`);
+  }
+  const config = await response.json();
+  if (!Array.isArray(config.categories)) {
+    throw new Error('competition-config.json ne contient pas de tableau "categories".');
+  }
+
+  const mapping = new Map();
+  for (const category of config.categories) {
+    if (!CATEGORY_ARRAYS[category.group] || !Array.isArray(category.names)) {
+      throw new Error(`Configuration de catégorie invalide pour "${category.group}".`);
+    }
+    for (const name of category.names) {
+      mapping.set(normalizeCompetition(name), CATEGORY_ARRAYS[category.group]);
+    }
+  }
+  return mapping;
+}
 
 function convertirRencontre(rencontre) {
   const dateHeure = rencontre.date || "";
@@ -1268,12 +1245,15 @@ function convertirRencontre(rencontre) {
 }
 
 async function chargerRencontres() {
-  const response = await fetch("./matchs.json", { cache: "no-store" });
-  if (!response.ok) {
-    throw new Error(`Impossible de charger matchs.json (HTTP ${response.status}).`);
+  const [planningResponse, categoryMapping] = await Promise.all([
+    fetch("./matchs.json", { cache: "no-store" }),
+    chargerConfigurationCompetitions(),
+  ]);
+  if (!planningResponse.ok) {
+    throw new Error(`Impossible de charger matchs.json (HTTP ${planningResponse.status}).`);
   }
 
-  const planning = await response.json();
+  const planning = await planningResponse.json();
   if (!Array.isArray(planning.rencontres)) {
     throw new Error("Le fichier matchs.json ne contient pas de tableau 'rencontres'.");
   }
@@ -1286,7 +1266,8 @@ async function chargerRencontres() {
 
   for (const rencontre of planning.rencontres) {
     const categorie = (rencontre.categorie || "").trim();
-    const destination = CATEGORY_CONSTANTS[categorie] || DIVERS_MATCHES;
+    const destination =
+      categoryMapping.get(normalizeCompetition(categorie)) || DIVERS_MATCHES;
     const match = convertirRencontre(rencontre);
     destination.push(match);
   }

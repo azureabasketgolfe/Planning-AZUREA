@@ -42,8 +42,14 @@ if [ ! -s "$REPO/matchs.json" ]; then
     exit 1
 fi
 
+if [ ! -s "$REPO/GRILLES_PAR_JOURNEE_2026-2027.xlsx" ]; then
+    echo "ERREUR : classeur GRILLES_PAR_JOURNEE_2026-2027.xlsx absent ou vide."
+    exit 1
+fi
+
 echo "=== GENERATION TERMINEE ==="
 ls -l "$REPO/matchs.json"
+ls -l "$REPO/GRILLES_PAR_JOURNEE_2026-2027.xlsx"
 
 # ==================================================
 # 3. Commit et publication
@@ -55,9 +61,9 @@ git config user.email "azurea-basket-bot@users.noreply.github.com" || exit 1
 echo "=== VERIFICATION DES MODIFICATIONS ==="
 git status --short
 
-git add matchs.json || exit 1
+git add matchs.json GRILLES_PAR_JOURNEE_2026-2027.xlsx || exit 1
 
-if git diff --cached --quiet -- matchs.json; then
+if git diff --cached --quiet -- matchs.json GRILLES_PAR_JOURNEE_2026-2027.xlsx; then
     echo "Aucune modification : rien à publier."
     echo "FIN AUTOMATISATION : $(date)"
     exit 0

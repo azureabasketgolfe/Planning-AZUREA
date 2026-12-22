@@ -1,6 +1,6 @@
 {
-  "genereLe": "2026-12-21T21:50:20.946Z",
-  "nombreRencontres": 457,
+  "genereLe": "2026-12-22T17:08:16.464Z",
+  "nombreRencontres": 456,
   "rencontres": [
     {
       "id": "200000014659691",
@@ -627,6 +627,22 @@
       "ville": null
     },
     {
+      "id": "200000014812751",
+      "categorie": "Départementale féminine U11",
+      "date": "2026-10-03T10:00",
+      "journee": "1",
+      "numero": null,
+      "domicile": "CAVIGAL NICE BASKET 06",
+      "exterieur": "U11 F1",
+      "scoreDomicile": "62",
+      "scoreExterieur": "6",
+      "joue": true,
+      "clubDomicile": false,
+      "poule": "Poule C",
+      "salle": "SALLE SAINTE HELENE, 18 Avenue Val Marie, 06200 NICE",
+      "ville": null
+    },
+    {
       "id": "200000014822017",
       "categorie": "Départementale masculine U11 bra",
       "date": "2026-10-03T12:00",
@@ -928,6 +944,22 @@
       "clubDomicile": false,
       "poule": "Poule A",
       "salle": "PARC IMPERIAL, 2 Avenue Paul ARENE, 06000 NICE",
+      "ville": null
+    },
+    {
+      "id": "200000014812758",
+      "categorie": "Départementale féminine U11",
+      "date": "2026-10-10T11:45",
+      "journee": "2",
+      "numero": null,
+      "domicile": "U11 F1",
+      "exterieur": "ROQUEBRUNE CAP MARTIN BASKET - 2",
+      "scoreDomicile": "32",
+      "scoreExterieur": "13",
+      "joue": true,
+      "clubDomicile": true,
+      "poule": "Poule C",
+      "salle": "SALLE SALUSSE SANTONI, Avenue Lemeray, 06600 ANTIBES",
       "ville": null
     },
     {
@@ -1280,6 +1312,22 @@
       "clubDomicile": false,
       "poule": "Poule D",
       "salle": "Extérieur (Adversaire Inconnu)",
+      "ville": null
+    },
+    {
+      "id": "200000014812764",
+      "categorie": "Départementale féminine U11",
+      "date": "2026-10-17T11:00",
+      "journee": "3",
+      "numero": null,
+      "domicile": "U11 F1",
+      "exterieur": "VENCE BASKET CLUB",
+      "scoreDomicile": null,
+      "scoreExterieur": null,
+      "joue": false,
+      "clubDomicile": true,
+      "poule": "Poule C",
+      "salle": "GYMNASE JACQUES ALLINEI, 176 Avenue des Mimosas, 06220 VALLAURIS/GOLFE JUAN",
       "ville": null
     },
     {
@@ -1699,6 +1747,22 @@
       "ville": null
     },
     {
+      "id": "200000014812769",
+      "categorie": "Départementale féminine U11",
+      "date": "2026-11-07T11:45",
+      "journee": "4",
+      "numero": null,
+      "domicile": "U11 F1",
+      "exterieur": "CAVIGAL NICE BASKET 06",
+      "scoreDomicile": "7",
+      "scoreExterieur": "56",
+      "joue": true,
+      "clubDomicile": true,
+      "poule": "Poule C",
+      "salle": "petite salle foch, AVENUE LEMERAY, 06600 ANTIBES",
+      "ville": null
+    },
+    {
       "id": "200000014939379",
       "categorie": "Départementale masculine U11 - 3 phase",
       "date": "2026-11-07T12:30",
@@ -2067,6 +2131,22 @@
       "ville": null
     },
     {
+      "id": "200000014812776",
+      "categorie": "Départementale féminine U11",
+      "date": "2026-11-14T12:15",
+      "journee": "5",
+      "numero": null,
+      "domicile": "ROQUEBRUNE CAP MARTIN BASKET - 2",
+      "exterieur": "U11 F1",
+      "scoreDomicile": "26",
+      "scoreExterieur": "34",
+      "joue": true,
+      "clubDomicile": false,
+      "poule": "Poule C",
+      "salle": "GYMNASE VALGELATA-FASIOLO, 99 ,Chemin du Vallonnet, 06190 ROQUEBRUNE-CAP-MARTIN",
+      "ville": null
+    },
+    {
       "id": "200000014899237",
       "categorie": "Régionale féminine U13 - Division 2",
       "date": "2026-11-14T13:00",
@@ -2399,6 +2479,22 @@
       "joue": true,
       "clubDomicile": false,
       "poule": "Poule A",
+      "salle": "GYMNASE JEAN DANDREIS, Avenue Colonel MEYERE, 06140 VENCE",
+      "ville": null
+    },
+    {
+      "id": "200000014812782",
+      "categorie": "Départementale féminine U11",
+      "date": "2026-11-21T10:00",
+      "journee": "6",
+      "numero": null,
+      "domicile": "VENCE BASKET CLUB",
+      "exterieur": "U11 F1",
+      "scoreDomicile": "33",
+      "scoreExterieur": "14",
+      "joue": true,
+      "clubDomicile": false,
+      "poule": "Poule C",
       "salle": "GYMNASE JEAN DANDREIS, Avenue Colonel MEYERE, 06140 VENCE",
       "ville": null
     },
@@ -3539,6 +3635,22 @@
       "ville": null
     },
     {
+      "id": "200000014977178",
+      "categorie": "Petite Finale COUPE Sud Senior Féminine",
+      "date": "2026-12-20T13:00",
+      "journee": "898",
+      "numero": null,
+      "domicile": "CARQUEIRANNE VAR BASKET",
+      "exterieur": "SENIOR F1",
+      "scoreDomicile": "74",
+      "scoreExterieur": "70",
+      "joue": true,
+      "clubDomicile": false,
+      "poule": "Poule A",
+      "salle": "Gymnase Rosa Park, 340 Avenue François Mitterrand, 84300 CAVAILLON",
+      "ville": null
+    },
+    {
       "id": "200000014710371",
       "categorie": "Pré régionale masculine",
       "date": "2027-01-08T21:00",
@@ -3619,38 +3731,6 @@
       "ville": null
     },
     {
-      "id": "200000015076361",
-      "categorie": "Départementale masculine U13 - 1",
-      "date": "2027-01-09",
-      "journee": "1",
-      "numero": null,
-      "domicile": "SPORTING CLUB OLYMPIQUE COLLOIS BASKET (SPCOC BASKET)",
-      "exterieur": "U13 M2",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
-      "clubDomicile": false,
-      "poule": "Poule B",
-      "salle": "GYMNASE Emilie FER, Boulevard Honoré Teisseire, 06480 COLLE-SUR-LOUP",
-      "ville": null
-    },
-    {
-      "id": "200000015115436",
-      "categorie": "Départementale masculine U13 - 1",
-      "date": "2027-01-09",
-      "journee": "1",
-      "numero": null,
-      "domicile": "SPORTING CLUB OLYMPIQUE COLLOIS BASKET (SPCOC BASKET)",
-      "exterieur": "U13 M2",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
-      "clubDomicile": false,
-      "poule": "Poule B",
-      "salle": "GYMNASE Emilie FER, Boulevard Honoré Teisseire, 06480 COLLE-SUR-LOUP",
-      "ville": null
-    },
-    {
       "id": "200000014991305",
       "categorie": "Départementale féminine U11 - Division 2 - Phase 2",
       "date": "2027-01-09",
@@ -3696,6 +3776,22 @@
       "clubDomicile": true,
       "poule": "Poule A",
       "salle": "SALLE SALUSSE SANTONI, Avenue Lemeray, 06600 ANTIBES",
+      "ville": null
+    },
+    {
+      "id": "200000015115436",
+      "categorie": "Départementale masculine U13 - 1",
+      "date": "2027-01-09T12:30",
+      "journee": "1",
+      "numero": null,
+      "domicile": "SPORTING CLUB OLYMPIQUE COLLOIS BASKET (SPCOC BASKET)",
+      "exterieur": "U13 M2",
+      "scoreDomicile": null,
+      "scoreExterieur": null,
+      "joue": false,
+      "clubDomicile": false,
+      "poule": "Poule B",
+      "salle": "GYMNASE Emilie FER, Boulevard Honoré Teisseire, 06480 COLLE-SUR-LOUP",
       "ville": null
     },
     {
@@ -3987,22 +4083,6 @@
       "ville": null
     },
     {
-      "id": "200000015076366",
-      "categorie": "Départementale masculine U13 - 1",
-      "date": "2027-01-16",
-      "journee": "2",
-      "numero": null,
-      "domicile": "U13 M2",
-      "exterieur": "ETOILE SAINT BARTHELEMY NICE BASKET",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
-      "clubDomicile": true,
-      "poule": "Poule B",
-      "salle": "GYMNASE JACQUES ALLINEI, 176 Avenue des Mimosas, 06220 VALLAURIS/GOLFE JUAN",
-      "ville": null
-    },
-    {
       "id": "200000015115441",
       "categorie": "Départementale masculine U13 - 1",
       "date": "2027-01-16",
@@ -4016,22 +4096,6 @@
       "clubDomicile": true,
       "poule": "Poule B",
       "salle": "GYMNASE JACQUES ALLINEI, 176 Avenue des Mimosas, 06220 VALLAURIS/GOLFE JUAN",
-      "ville": null
-    },
-    {
-      "id": "200000014991309",
-      "categorie": "Départementale féminine U11 - Division 2 - Phase 2",
-      "date": "2027-01-16",
-      "journee": "2",
-      "numero": null,
-      "domicile": "U11 F1",
-      "exterieur": "GSE METROPOLITAINS DE NICE",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
-      "clubDomicile": true,
-      "poule": "Poule A",
-      "salle": "SALLE SALUSSE SANTONI, Avenue Lemeray, 06600 ANTIBES",
       "ville": null
     },
     {
@@ -4064,6 +4128,22 @@
       "clubDomicile": false,
       "poule": "Poule A",
       "salle": "SALLE OLYMPIE, Avenue des Anciens combattants, 06210 MANDELIEU-LA-NAPOULE",
+      "ville": null
+    },
+    {
+      "id": "200000014991309",
+      "categorie": "Départementale féminine U11 - Division 2 - Phase 2",
+      "date": "2027-01-16T11:45",
+      "journee": "2",
+      "numero": null,
+      "domicile": "U11 F1",
+      "exterieur": "GSE METROPOLITAINS DE NICE",
+      "scoreDomicile": null,
+      "scoreExterieur": null,
+      "joue": false,
+      "clubDomicile": true,
+      "poule": "Poule A",
+      "salle": "SALLE SALUSSE SANTONI, Avenue Lemeray, 06600 ANTIBES",
       "ville": null
     },
     {
@@ -4355,22 +4435,6 @@
       "ville": null
     },
     {
-      "id": "200000015075861",
-      "categorie": "Départementale masculine U11 - Division 4",
-      "date": "2027-01-23",
-      "journee": "3",
-      "numero": null,
-      "domicile": "UNION SPORTIVE SOPHIA BASKET",
-      "exterieur": "U11 M2",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
-      "clubDomicile": false,
-      "poule": "Poule A",
-      "salle": "GYMNASE SIMONE VEIL, 1265 Route de Biot, 06560 VALBONNE",
-      "ville": null
-    },
-    {
       "id": "200000015076065",
       "categorie": "Pré Régionale masculine U13",
       "date": "2027-01-23",
@@ -4384,22 +4448,6 @@
       "clubDomicile": false,
       "poule": "Poule A",
       "salle": "GYMNASE ANDRE CARTON, 212 AVENUE DU 11 NOVEMBRE, 06700 SAINT-LAURENT-DU-VAR",
-      "ville": null
-    },
-    {
-      "id": "200000015076374",
-      "categorie": "Départementale masculine U13 - 1",
-      "date": "2027-01-23",
-      "journee": "3",
-      "numero": null,
-      "domicile": "U13 M2",
-      "exterieur": "CANNES BASKET OLYMPIQUE",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
-      "clubDomicile": true,
-      "poule": "Poule B",
-      "salle": "GYMNASE JACQUES ALLINEI, 176 Avenue des Mimosas, 06220 VALLAURIS/GOLFE JUAN",
       "ville": null
     },
     {
@@ -4435,22 +4483,6 @@
       "ville": null
     },
     {
-      "id": "200000014991433",
-      "categorie": "Départementale féminine U13 - Division 3",
-      "date": "2027-01-23",
-      "journee": "3",
-      "numero": null,
-      "domicile": "U13 F1",
-      "exterieur": "BASKET AZUR CLUB",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
-      "clubDomicile": true,
-      "poule": "Poule A",
-      "salle": "SALLE SALUSSE SANTONI, Avenue Lemeray, 06600 ANTIBES",
-      "ville": null
-    },
-    {
       "id": "200000014991491",
       "categorie": "Départementale féminine U15 - Division 2",
       "date": "2027-01-23",
@@ -4464,6 +4496,22 @@
       "clubDomicile": false,
       "poule": "Poule A",
       "salle": "MAISON DES SPORTS, Rue Jean Bouin, 06800 CAGNES-SUR-MER",
+      "ville": null
+    },
+    {
+      "id": "200000015075861",
+      "categorie": "Départementale masculine U11 - Division 4",
+      "date": "2027-01-23T13:00",
+      "journee": "3",
+      "numero": null,
+      "domicile": "UNION SPORTIVE SOPHIA BASKET",
+      "exterieur": "U11 M2",
+      "scoreDomicile": null,
+      "scoreExterieur": null,
+      "joue": false,
+      "clubDomicile": false,
+      "poule": "Poule A",
+      "salle": "GYMNASE SIMONE VEIL, 1265 Route de Biot, 06560 VALBONNE",
       "ville": null
     },
     {
@@ -4512,6 +4560,22 @@
       "clubDomicile": false,
       "poule": "R1 B",
       "salle": "GYMNASE ANDRE CARTON, 212 AVENUE DU 11 NOVEMBRE, 06700 SAINT-LAURENT-DU-VAR",
+      "ville": null
+    },
+    {
+      "id": "200000014991433",
+      "categorie": "Départementale féminine U13 - Division 3",
+      "date": "2027-01-23T15:00",
+      "journee": "3",
+      "numero": null,
+      "domicile": "U13 F1",
+      "exterieur": "BASKET AZUR CLUB",
+      "scoreDomicile": null,
+      "scoreExterieur": null,
+      "joue": false,
+      "clubDomicile": true,
+      "poule": "Poule A",
+      "salle": "petite salle foch, AVENUE LEMERAY, 06600 ANTIBES",
       "ville": null
     },
     {
@@ -4723,22 +4787,6 @@
       "ville": null
     },
     {
-      "id": "200000015076380",
-      "categorie": "Départementale masculine U13 - 1",
-      "date": "2027-01-30",
-      "journee": "4",
-      "numero": null,
-      "domicile": "BASKET CLUB DU PAYS DE FAYENCE",
-      "exterieur": "U13 M2",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
-      "clubDomicile": false,
-      "poule": "Poule B",
-      "salle": "GYMNASE OMNISPORTS, COLLEGE L. DE VINCI, 83440 MONTAUROUX",
-      "ville": null
-    },
-    {
       "id": "200000015115455",
       "categorie": "Départementale masculine U13 - 1",
       "date": "2027-01-30",
@@ -4755,22 +4803,6 @@
       "ville": null
     },
     {
-      "id": "200000014991315",
-      "categorie": "Départementale féminine U11 - Division 2 - Phase 2",
-      "date": "2027-01-30",
-      "journee": "4",
-      "numero": null,
-      "domicile": "U11 F1",
-      "exterieur": "US GRASSOISE - 1",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
-      "clubDomicile": true,
-      "poule": "Poule A",
-      "salle": "SALLE SALUSSE SANTONI, Avenue Lemeray, 06600 ANTIBES",
-      "ville": null
-    },
-    {
       "id": "200000014991436",
       "categorie": "Départementale féminine U13 - Division 3",
       "date": "2027-01-30",
@@ -4784,6 +4816,22 @@
       "clubDomicile": false,
       "poule": "Poule A",
       "salle": "GYMNASE VALGELATA-FASIOLO, 99 ,Chemin du Vallonnet, 06190 ROQUEBRUNE-CAP-MARTIN",
+      "ville": null
+    },
+    {
+      "id": "200000014991315",
+      "categorie": "Départementale féminine U11 - Division 2 - Phase 2",
+      "date": "2027-01-30T11:45",
+      "journee": "4",
+      "numero": null,
+      "domicile": "U11 F1",
+      "exterieur": "US GRASSOISE - 1",
+      "scoreDomicile": null,
+      "scoreExterieur": null,
+      "joue": false,
+      "clubDomicile": true,
+      "poule": "Poule A",
+      "salle": "petite salle foch, AVENUE LEMERAY, 06600 ANTIBES",
       "ville": null
     },
     {
@@ -5237,7 +5285,7 @@
     {
       "id": "200000014991439",
       "categorie": "Départementale féminine U13 - Division 3",
-      "date": "2027-02-13",
+      "date": "2027-02-13T11:45",
       "journee": "5",
       "numero": null,
       "domicile": "U13 F1",
@@ -5247,7 +5295,7 @@
       "joue": false,
       "clubDomicile": true,
       "poule": "Poule A",
-      "salle": "SALLE SALUSSE SANTONI, Avenue Lemeray, 06600 ANTIBES",
+      "salle": "petite salle foch, AVENUE LEMERAY, 06600 ANTIBES",
       "ville": null
     },
     {
@@ -5651,22 +5699,6 @@
       "ville": null
     },
     {
-      "id": "200000015076391",
-      "categorie": "Départementale masculine U13 - 1",
-      "date": "2027-03-13",
-      "journee": "6",
-      "numero": null,
-      "domicile": "U13 M2",
-      "exterieur": "SPORTING CLUB OLYMPIQUE COLLOIS BASKET (SPCOC BASKET)",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
-      "clubDomicile": true,
-      "poule": "Poule B",
-      "salle": "GYMNASE JACQUES ALLINEI, 176 Avenue des Mimosas, 06220 VALLAURIS/GOLFE JUAN",
-      "ville": null
-    },
-    {
       "id": "200000015115466",
       "categorie": "Départementale masculine U13 - 1",
       "date": "2027-03-13",
@@ -5685,27 +5717,11 @@
     {
       "id": "200000014991320",
       "categorie": "Départementale féminine U11 - Division 2 - Phase 2",
-      "date": "2027-03-13",
+      "date": "2027-03-13T11:45",
       "journee": "6",
       "numero": null,
       "domicile": "U11 F1",
       "exterieur": "BASKET CLUB DES BAOUS",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
-      "clubDomicile": true,
-      "poule": "Poule A",
-      "salle": "SALLE SALUSSE SANTONI, Avenue Lemeray, 06600 ANTIBES",
-      "ville": null
-    },
-    {
-      "id": "200000014991441",
-      "categorie": "Départementale féminine U13 - Division 3",
-      "date": "2027-03-13",
-      "journee": "6",
-      "numero": null,
-      "domicile": "U13 F1",
-      "exterieur": "ES VILLENEUVE LOUBET BASKET",
       "scoreDomicile": null,
       "scoreExterieur": null,
       "joue": false,
@@ -5744,6 +5760,22 @@
       "clubDomicile": true,
       "poule": "R1 B",
       "salle": "SALLE SALUSSE SANTONI, Avenue Lemeray, 06600 ANTIBES",
+      "ville": null
+    },
+    {
+      "id": "200000014991441",
+      "categorie": "Départementale féminine U13 - Division 3",
+      "date": "2027-03-13T15:00",
+      "journee": "6",
+      "numero": null,
+      "domicile": "U13 F1",
+      "exterieur": "ES VILLENEUVE LOUBET BASKET",
+      "scoreDomicile": null,
+      "scoreExterieur": null,
+      "joue": false,
+      "clubDomicile": true,
+      "poule": "Poule A",
+      "salle": "petite salle foch, AVENUE LEMERAY, 06600 ANTIBES",
       "ville": null
     },
     {
@@ -6003,22 +6035,6 @@
       "ville": null
     },
     {
-      "id": "200000015076396",
-      "categorie": "Départementale masculine U13 - 1",
-      "date": "2027-03-20",
-      "journee": "7",
-      "numero": null,
-      "domicile": "ETOILE SAINT BARTHELEMY NICE BASKET",
-      "exterieur": "U13 M2",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
-      "clubDomicile": false,
-      "poule": "Poule B",
-      "salle": "COMPLEXE ALBERT MALATESTA, 64 Avenue Cyrille Besset, 06100 NICE",
-      "ville": null
-    },
-    {
       "id": "200000015115471",
       "categorie": "Départementale masculine U13 - 1",
       "date": "2027-03-20",
@@ -6115,6 +6131,22 @@
       "ville": null
     },
     {
+      "id": "200000014939062",
+      "categorie": "Pré régionale masculine U18 phase 2",
+      "date": "2027-03-20T18:00",
+      "journee": "12",
+      "numero": null,
+      "domicile": "UNION SPORTIVE SOPHIA BASKET",
+      "exterieur": "U18 M1",
+      "scoreDomicile": null,
+      "scoreExterieur": null,
+      "joue": false,
+      "clubDomicile": false,
+      "poule": "Poule B",
+      "salle": "GYMNASE SIMONE VEIL, 1265 Route de Biot, 06560 VALBONNE",
+      "ville": null
+    },
+    {
       "id": "200000014581695",
       "categorie": "Pré nationale masculine",
       "date": "2027-03-20T20:00",
@@ -6128,22 +6160,6 @@
       "clubDomicile": false,
       "poule": "Poule A",
       "salle": "GYMNASE JEAN DANDREIS, Avenue Colonel MEYERE, 06140 VENCE",
-      "ville": null
-    },
-    {
-      "id": "200000014939062",
-      "categorie": "Pré régionale masculine U18 phase 2",
-      "date": "2027-03-21",
-      "journee": "12",
-      "numero": null,
-      "domicile": "UNION SPORTIVE SOPHIA BASKET",
-      "exterieur": "U18 M1",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
-      "clubDomicile": false,
-      "poule": "Poule B",
-      "salle": "GYMNASE SIMONE VEIL, 1265 Route de Biot, 06560 VALBONNE",
       "ville": null
     },
     {
@@ -6307,22 +6323,6 @@
       "ville": null
     },
     {
-      "id": "200000015076404",
-      "categorie": "Départementale masculine U13 - 1",
-      "date": "2027-03-27",
-      "journee": "8",
-      "numero": null,
-      "domicile": "CANNES BASKET OLYMPIQUE",
-      "exterieur": "U13 M2",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
-      "clubDomicile": false,
-      "poule": "Poule B",
-      "salle": "GYMNASE DE RANGUIN, 50 Avenue Victor HUGO, 06150 CANNES LA BOCCA",
-      "ville": null
-    },
-    {
       "id": "200000015115479",
       "categorie": "Départementale masculine U13 - 1",
       "date": "2027-03-27",
@@ -6339,22 +6339,6 @@
       "ville": null
     },
     {
-      "id": "200000014991328",
-      "categorie": "Départementale féminine U11 - Division 2 - Phase 2",
-      "date": "2027-03-27",
-      "journee": "8",
-      "numero": null,
-      "domicile": "U11 F1",
-      "exterieur": "CAVIGAL NICE BASKET 06 - 1",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
-      "clubDomicile": true,
-      "poule": "Poule A",
-      "salle": "SALLE SALUSSE SANTONI, Avenue Lemeray, 06600 ANTIBES",
-      "ville": null
-    },
-    {
       "id": "200000014991448",
       "categorie": "Départementale féminine U13 - Division 3",
       "date": "2027-03-27",
@@ -6368,6 +6352,22 @@
       "clubDomicile": false,
       "poule": "Poule A",
       "salle": "GYMNASE PASCAL MANINI, 5 Boulevard Edith CAVELL, 06310 BEAULIEU-SUR-MER",
+      "ville": null
+    },
+    {
+      "id": "200000014991328",
+      "categorie": "Départementale féminine U11 - Division 2 - Phase 2",
+      "date": "2027-03-27T11:45",
+      "journee": "8",
+      "numero": null,
+      "domicile": "U11 F1",
+      "exterieur": "CAVIGAL NICE BASKET 06 - 1",
+      "scoreDomicile": null,
+      "scoreExterieur": null,
+      "joue": false,
+      "clubDomicile": true,
+      "poule": "Poule A",
+      "salle": "SALLE SALUSSE SANTONI, Avenue Lemeray, 06600 ANTIBES",
       "ville": null
     },
     {
@@ -6579,38 +6579,6 @@
       "ville": null
     },
     {
-      "id": "200000015076082",
-      "categorie": "Pré Régionale masculine U13",
-      "date": "2027-04-03",
-      "journee": "9",
-      "numero": null,
-      "domicile": "OL. ANTIBES BASKET AMA - 1",
-      "exterieur": "U13 M1",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
-      "clubDomicile": false,
-      "poule": "Poule A",
-      "salle": "SALLE SALUSSE SANTONI, Avenue Lemeray, 06600 ANTIBES",
-      "ville": null
-    },
-    {
-      "id": "200000015076410",
-      "categorie": "Départementale masculine U13 - 1",
-      "date": "2027-04-03",
-      "journee": "9",
-      "numero": null,
-      "domicile": "U13 M2",
-      "exterieur": "BASKET CLUB DU PAYS DE FAYENCE",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
-      "clubDomicile": true,
-      "poule": "Poule B",
-      "salle": "GYMNASE JACQUES ALLINEI, 176 Avenue des Mimosas, 06220 VALLAURIS/GOLFE JUAN",
-      "ville": null
-    },
-    {
       "id": "200000015115485",
       "categorie": "Départementale masculine U13 - 1",
       "date": "2027-04-03",
@@ -6645,7 +6613,7 @@
     {
       "id": "200000014991451",
       "categorie": "Départementale féminine U13 - Division 3",
-      "date": "2027-04-03",
+      "date": "2027-04-03T11:45",
       "journee": "9",
       "numero": null,
       "domicile": "U13 F1",
@@ -6654,6 +6622,22 @@
       "scoreExterieur": null,
       "joue": false,
       "clubDomicile": true,
+      "poule": "Poule A",
+      "salle": "petite salle foch, AVENUE LEMERAY, 06600 ANTIBES",
+      "ville": null
+    },
+    {
+      "id": "200000015076082",
+      "categorie": "Pré Régionale masculine U13",
+      "date": "2027-04-03T13:15",
+      "journee": "9",
+      "numero": null,
+      "domicile": "OL. ANTIBES BASKET AMA - 1",
+      "exterieur": "U13 M1",
+      "scoreDomicile": null,
+      "scoreExterieur": null,
+      "joue": false,
+      "clubDomicile": false,
       "poule": "Poule A",
       "salle": "SALLE SALUSSE SANTONI, Avenue Lemeray, 06600 ANTIBES",
       "ville": null
@@ -6851,22 +6835,6 @@
       "ville": null
     },
     {
-      "id": "200000015075670",
-      "categorie": "Pré régionale masculine U11",
-      "date": "2027-04-10",
-      "journee": "10",
-      "numero": null,
-      "domicile": "OL. ANTIBES BASKET AMA - 1",
-      "exterieur": "U11 M1",
-      "scoreDomicile": null,
-      "scoreExterieur": null,
-      "joue": false,
-      "clubDomicile": false,
-      "poule": "Poule A",
-      "salle": "SALLE SALUSSE SANTONI, Avenue Lemeray, 06600 ANTIBES",
-      "ville": null
-    },
-    {
       "id": "200000015075881",
       "categorie": "Départementale masculine U11 - Division 4",
       "date": "2027-04-10",
@@ -6928,6 +6896,22 @@
       "clubDomicile": false,
       "poule": "Poule A",
       "salle": "HALLE DES SPORTS, Route de la Zone Artisanale, 06510 CARROS",
+      "ville": null
+    },
+    {
+      "id": "200000015075670",
+      "categorie": "Pré régionale masculine U11",
+      "date": "2027-04-10T11:45",
+      "journee": "10",
+      "numero": null,
+      "domicile": "OL. ANTIBES BASKET AMA - 1",
+      "exterieur": "U11 M1",
+      "scoreDomicile": null,
+      "scoreExterieur": null,
+      "joue": false,
+      "clubDomicile": false,
+      "poule": "Poule A",
+      "salle": "SALLE SALUSSE SANTONI, Avenue Lemeray, 06600 ANTIBES",
       "ville": null
     },
     {
