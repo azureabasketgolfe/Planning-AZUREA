@@ -312,7 +312,9 @@ Pour vérifier les outils sous le compte technique :
 /bin/ssh -V
 ```
 
-Le script de génération a été adapté à Node.js 12.
+Le script de génération est compatible avec Node.js 12. Éviter `await` au
+niveau supérieur des modules : charger la configuration asynchrone depuis une
+fonction `async` appelée par le point d'entrée du script.
 
 En cas de remplacement du NAS ou de mise à jour du système, vérifier la disponibilité et la compatibilité de ces outils.
 

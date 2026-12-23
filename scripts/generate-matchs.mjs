@@ -19,9 +19,6 @@ const organisations = [
   { id: 10145, feminineOnly: true },
 ];
 
-const competitionConfig = await loadCompetitionConfig();
-const knownCompetitions = competitionConfig.knownNames;
-
 function seasonDateRange() {
   const now = new Date();
   // L'API ne renvoie par défaut qu'une fenêtre historique courte. De juillet à
@@ -75,7 +72,12 @@ function isFeminineCompetition(name) {
   );
 }
 
-function registerUnknownCompetition(club, name, newCompetitions) {
+function registerUnknownCompetition(
+  club,
+  name,
+  newCompetitions,
+  knownCompetitions
+) {
   const competition = (name || "").trim();
   const normalizedCompetition = normalize(competition);
 
@@ -173,6 +175,9 @@ function convertMatch(match, competition) {
 }
 
 async function main() {
+  const competitionConfig = await loadCompetitionConfig();
+  const knownCompetitions = competitionConfig.knownNames;
+
   // Charge les deux organismes en parallèle ; une erreur sur l'un bloque la génération.
   const organisationsChargees = await Promise.all(
     organisations.map(loadOrganisation)
@@ -187,7 +192,12 @@ async function main() {
   } of organisationsChargees) {
     // Vérifie toutes les équipes, même si aucune rencontre ne figure dans /matches.
     for (const competition of teamCompetitions) {
-      registerUnknownCompetition(club, competition, newCompetitions);
+      registerUnknownCompetition(
+        club,
+        competition,
+        newCompetitions,
+        knownCompetitions
+      );
     }
 
     for (const match of clubMatches) {
@@ -197,7 +207,12 @@ async function main() {
       const competition = (match.competition || "").trim();
       const normalizedCompetition = normalize(competition);
      console.log(`${club.nom} : ${competition} (${normalizedCompetition})`);
-      registerUnknownCompetition(club, competition, newCompetitions);
+      registerUnknownCompetition(
+        club,
+        competition,
+        newCompetitions,
+        knownCompetitions
+      );
 
       const id = String(match.ffbbMatchId);
       // Une Map évite les doublons si une même rencontre apparaît dans les deux organismes.

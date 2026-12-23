@@ -7,10 +7,6 @@ const WORKBOOK = fileURLToPath(
   new URL("../GRILLES_PAR_JOURNEE_2026-2027.xlsx", import.meta.url)
 );
 
-const competitionConfig = await loadCompetitionConfig();
-const CATEGORY_LABELS = competitionConfig.categoryCodes;
-const COACHES_BY_CATEGORY = competitionConfig.coaches;
-
 const MONTHS = new Map([
   ["JANVIER", 0],
   ["FEVRIER", 1],
@@ -175,7 +171,7 @@ function displayVenue(venue, hasExemptTeam) {
   return name.toLocaleUpperCase("fr-FR");
 }
 
-function formatMatch(match) {
+function formatMatch(match, categoryLabels) {
   const date = matchDate(match);
   const localLabel = localClubLabel(match);
   const home = match.clubDomicile
@@ -185,7 +181,7 @@ function formatMatch(match) {
     ? displayTeam(match.exterieur)
     : localLabel;
   const hasExemptTeam = home === "EXEMPT" || away === "EXEMPT";
-  const category = CATEGORY_LABELS.get(normalizeCompetition(match.categorie));
+  const category = categoryLabels.get(normalizeCompetition(match.categorie));
 
   if (!category) {
     console.warn(
@@ -511,6 +507,9 @@ export async function updateWeeklyGrids(
     throw new Error("La fonction de récupération des numéros FFBB est invalide.");
   }
 
+  const competitionConfig = await loadCompetitionConfig();
+  const categoryLabels = competitionConfig.categoryCodes;
+  const coachesByCategory = competitionConfig.coaches;
   const workbook = new ExcelJS.Workbook();
   await workbook.xlsx.readFile(workbookPath);
 
@@ -547,10 +546,11 @@ export async function updateWeeklyGrids(
           ? source.numero
           : await getMatchNumber(source.id);
         const formatted = formatMatch(
-          number == null ? source : { ...source, numero: number }
+          number == null ? source : { ...source, numero: number },
+          categoryLabels
         );
         const key = normalizeCompetition(formatted.category);
-        const coach = COACHES_BY_CATEGORY.get(key);
+        const coach = coachesByCategory.get(key);
         if (coach) {
           formatted.coach = coach;
         } else {
