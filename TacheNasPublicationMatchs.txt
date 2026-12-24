@@ -1,0 +1,38 @@
+#!/bin/sh
+# Arrêter le script en cas d'erreur
+set -e
+# 1. Supprimer l'ancien dépôt
+rm -rf /volume1/AzureaBasket/depot
+rm -rf /volume1/AzureaBasket/test-clone.log
+rm -rf /volume1/AzureaBasket/publication-automatique.log
+# 2. Cloner le projet GitHub
+HOME=/var/services/homes/github_azurea
+export HOME
+
+# Rendre Node.js et npm accessibles au planificateur de tâches DSM.
+PATH="/usr/local/bin:$PATH"
+export PATH
+
+REPO_DIR="/volume1/AzureaBasket/depot"
+{
+    echo "=== CLONAGE DU DEPOT ==="
+
+    if [ -d "$REPO_DIR/.git" ]; then
+        echo "Le dépôt existe déjà : $REPO_DIR"
+        exit 0
+    fi
+SSH_KEY="$HOME/.ssh/github_azurea_multi"
+GIT_SSH_COMMAND="/bin/ssh -i $SSH_KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+    /bin/git clone \
+    git@github.com:azureabasketgolfe/Planning-AZUREA.git \
+    "$REPO_DIR"
+
+    echo "Code retour : $?"
+} > /volume1/AzureaBasket/test-clone.log 2>&1
+
+# Le dépôt étant recréé à chaque exécution, réinstaller ses dépendances.
+cd "$REPO_DIR"
+npm ci
+
+# 3. Exécuter le script de publication
+/bin/sh /volume1/AzureaBasket/depot/publication-automatique.sh

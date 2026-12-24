@@ -23,6 +23,7 @@ L'objectif de ce projet est de proposer une génération automatique du calendri
     - Configuration Github
     - Gestion de l'API FFBB
     - Explication du fichier `publication-automatique.sh` 
+- Le script à saisir dans le Planificateur de tâches DSM est conservé dans [TacheNasPublicationMatchs.txt](./TacheNasPublicationMatchs.txt). Il supprime et re-clone le dépôt, installe les dépendances Node.js, puis lance la génération et la publication.
 - La configuration de `GithubAction` se trouve sous [Configuration GithubAction](./Config-GithubAction.md)
 - La configuration du `PC Windows` pour le developpement:
     - Installation de VsCode

@@ -605,17 +605,21 @@ Dans DSM :
 5. Donner un nom explicite, par exemple `Actualisation calendrier FFBB et publication GitHub`.
 6. Choisir l'utilisateur `github_azurea`.
 7. Configurer la fréquence souhaitée.
-8. Dans l'onglet de définition du script, saisir :
-
-   ```sh
-   /bin/sh /volume1/AzureaBasket/depot/scripts/publication-automatique.sh
-   ```
-
+8. Dans l'onglet de définition du script, copier le contenu de
+   [`TacheNasPublicationMatchs.txt`](./TacheNasPublicationMatchs.txt).
 9. Enregistrer la tâche.
 
-La commande appelle explicitement `/bin/sh`, ce qui évite de dépendre du répertoire courant utilisé par le Planificateur de tâches.
+Ce script supprime l'ancien clone, récupère le dépôt depuis GitHub, installe
+ses dépendances avec `npm ci`, puis lance
+`/volume1/AzureaBasket/depot/publication-automatique.sh`. Il faut lancer
+`npm ci` à chaque exécution, car la suppression du dépôt efface également
+`node_modules`.
 
-Le script retrouve ensuite automatiquement la racine du dépôt.
+Le fichier `.txt` est une copie de référence à conserver hors du dépôt cloné,
+car celui-ci est supprimé au début de chaque exécution. Si le fichier est
+enregistré sur le NAS, par exemple sous
+`/volume1/AzureaBasket/TacheNasPublicationMatchs.txt`, il peut aussi être
+exécuté avec `/bin/sh` suivi de son chemin.
 
 ## 7.2. Effectuer un premier lancement manuel
 
